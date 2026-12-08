@@ -1,0 +1,879 @@
+/* ===== HOME SCREEN: COMPACT SOFT DATE + HOLOGRAM STAGE + BODY PROGRESS CTA ===== */
+.compact-date-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.compact-date-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0 4px;
+}
+
+.compact-date-text {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-2);
+  letter-spacing: 0.01em;
+}
+
+.compact-date-insight {
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink-2);
+  text-shadow: var(--text-shimmer-soft);
+}
+
+.week-strip-compact {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  padding: 4px;
+  border-radius: 16px;
+  background: var(--surface);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--border);
+}
+
+.week-day-compact {
+  padding: 5px 2px 4px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  color: var(--ink-2);
+  transition: background-color 160ms ease, color 160ms ease, transform 120ms ease;
+}
+
+.week-day-compact:active {
+  transform: scale(0.94);
+}
+
+.week-day-compact.active {
+  background: var(--active-day-bg);
+  border: 1px solid var(--active-day-border);
+  box-shadow: var(--active-day-glow);
+  color: var(--active-day-ink);
+}
+
+.week-day-compact-letter {
+  font-size: 9.5px;
+  font-weight: 600;
+  opacity: 0.72;
+}
+
+.week-day-compact-num {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.week-day-compact.active .week-day-compact-num {
+  text-shadow: var(--active-day-num-glow);
+}
+
+.week-day-compact-dot {
+  width: 3.5px;
+  height: 3.5px;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.week-day-compact-dot.logged {
+  background: var(--accent-sky);
+}
+
+.week-day-compact.active .week-day-compact-dot.logged {
+  background: currentColor;
+  opacity: 0.72;
+}
+
+/* Floating Calorie Pill Above Hologram */
+.holo-kcal-pill {
+  align-self: center;
+  min-width: 204px;
+  padding: 8px 18px 8px;
+  border-radius: 20px;
+  background: var(--glass-card-hero);
+  backdrop-filter: blur(32px) saturate(190%);
+  -webkit-backdrop-filter: blur(32px) saturate(190%);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--glass-card-shadow), 0 0 22px var(--accent-fat-soft);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.holo-kcal-pill-btn {
+  cursor: pointer;
+  transition: transform 140ms ease, border-color 160ms ease, box-shadow 180ms ease;
+}
+
+.holo-kcal-pill-btn:hover {
+  border-color: var(--ink-2);
+}
+
+.holo-kcal-pill-btn:active {
+  transform: scale(0.97);
+}
+
+.holo-kcal-top {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.holo-kcal-num {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  color: var(--ink-1);
+  text-shadow: var(--text-shimmer);
+}
+
+.holo-kcal-unit {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.holo-kcal-bar {
+  width: 100%;
+  height: 4px;
+  border-radius: var(--r-pill);
+  background: var(--ring-track);
+  overflow: hidden;
+}
+
+.holo-kcal-bar-fill {
+  height: 100%;
+  border-radius: var(--r-pill);
+  background: linear-gradient(90deg, var(--accent-fat) 0%, var(--accent-carbs) 100%);
+  box-shadow: 0 0 12px var(--accent-fat-glow), 0 0 20px var(--accent-carbs-glow);
+  transition: width 550ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Hologram Stage (Left Widgets · Center Volumetric Hologram · Right Widgets) */
+.hologram-stage {
+  display: grid;
+  grid-template-columns: 94px 1fr 94px;
+  align-items: center;
+  gap: 8px;
+  min-height: 262px;
+}
+
+.holo-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.holo-widget {
+  background: var(--glass-card-bg);
+  backdrop-filter: blur(32px) saturate(190%);
+  -webkit-backdrop-filter: blur(32px) saturate(190%);
+  border: 1px solid var(--glass-card-border);
+  border-radius: 17px;
+  box-shadow: var(--glass-card-shadow);
+  padding: 6px 7px;
+  min-height: 73px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  text-align: center;
+  transition: transform 140ms ease, border-color 160ms ease, box-shadow 180ms ease;
+}
+
+.holo-widget-btn {
+  cursor: pointer;
+}
+
+.holo-widget-btn:hover {
+  border-color: var(--border-strong);
+}
+
+.holo-widget-btn:active {
+  transform: scale(0.95);
+}
+
+.holo-widget-ring {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.holo-widget-ring-icon {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Luminous Radiant Glow Helpers */
+.glow-ring {
+  filter: drop-shadow(0 0 5px var(--glow-color, var(--accent-fat-glow)))
+    drop-shadow(0 0 13px var(--glow-color, var(--accent-fat-glow)));
+}
+
+.app-root.theme-light .glow-ring {
+  filter: drop-shadow(0 0 4px var(--glow-color, var(--accent-fat-glow)))
+    drop-shadow(0 1px 7px var(--glow-color, var(--accent-fat-glow)));
+}
+
+.glow-icon {
+  filter: drop-shadow(0 0 6px var(--glow-color, var(--accent-fat-glow)))
+    drop-shadow(0 0 12px var(--glow-color, var(--accent-fat-glow)));
+}
+
+.app-root.theme-light .glow-icon {
+  filter: drop-shadow(0 0 4px var(--glow-color, var(--accent-fat-glow)));
+}
+
+/* Lively Animated Streak Flame */
+.holo-flame-stage {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.holo-flame-aura {
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--accent-amber-glow) 0%, rgba(255, 118, 66, 0.16) 52%, transparent 76%);
+  filter: blur(5px);
+  animation: flameAuraPulse 2.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.flame-svg {
+  position: relative;
+  z-index: 1;
+  overflow: visible;
+  filter: drop-shadow(0 0 7px var(--accent-amber-glow));
+}
+
+.flame-layer-outer {
+  transform-box: fill-box;
+  transform-origin: 50% 88%;
+  animation: flameSway 2.3s ease-in-out infinite;
+}
+
+.flame-layer-mid {
+  transform-box: fill-box;
+  transform-origin: 50% 88%;
+  animation: flameSwayAlt 1.85s ease-in-out infinite;
+}
+
+.flame-layer-core {
+  transform-box: fill-box;
+  transform-origin: 50% 90%;
+  animation: flameCoreFlicker 1.45s ease-in-out infinite;
+}
+
+.flame-spark {
+  position: absolute;
+  width: 3.5px;
+  height: 3.5px;
+  border-radius: 50%;
+  background: #ffe999;
+  box-shadow: 0 0 6px var(--accent-amber-glow);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.flame-spark.spark-1 {
+  left: 11px;
+  bottom: 12px;
+  animation: emberRiseA 2.1s ease-out infinite;
+}
+
+.flame-spark.spark-2 {
+  right: 10px;
+  bottom: 14px;
+  width: 3px;
+  height: 3px;
+  animation: emberRiseB 2.5s ease-out 0.8s infinite;
+}
+
+@keyframes flameAuraPulse {
+  0%,
+  100% {
+    transform: scale(0.92);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.16);
+    opacity: 1;
+  }
+}
+
+@keyframes flameSway {
+  0%,
+  100% {
+    transform: rotate(-2.5deg) scaleY(1);
+  }
+  50% {
+    transform: rotate(3deg) scaleY(1.06);
+  }
+}
+
+@keyframes flameSwayAlt {
+  0%,
+  100% {
+    transform: rotate(2.5deg) scale(1, 0.98);
+  }
+  50% {
+    transform: rotate(-3deg) scale(1.04, 1.07);
+  }
+}
+
+@keyframes flameCoreFlicker {
+  0%,
+  100% {
+    transform: scale(0.95, 0.96);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.06, 1.1);
+    opacity: 1;
+  }
+}
+
+@keyframes emberRiseA {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.6);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(-5px, -20px, 0) scale(0.2);
+    opacity: 0;
+  }
+}
+
+@keyframes emberRiseB {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.6);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(6px, -22px, 0) scale(0.15);
+    opacity: 0;
+  }
+}
+
+.holo-widget-val {
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  color: var(--ink-1);
+  text-shadow: var(--text-shimmer);
+}
+
+.holo-widget-label {
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--ink-2);
+  line-height: 1.15;
+}
+
+/* Center Human Biometric Hologram */
+.hologram-center {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 260px;
+  padding: 0;
+}
+
+.hologram-aura {
+  position: absolute;
+  width: 140px;
+  height: 210px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 48%, var(--holo-glow) 0%, transparent 72%);
+  filter: blur(26px);
+  pointer-events: none;
+}
+
+.hologram-figure-wrap {
+  position: relative;
+  width: 140px;
+  height: 216px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 680px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  animation: holoBreathe 5.8s ease-in-out infinite;
+}
+
+.hologram-figure-wrap.dragging {
+  cursor: grabbing;
+  animation-play-state: paused;
+}
+
+.hologram-tilt-stage {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+  transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hologram-tilt-stage.dragging {
+  transition: none;
+}
+
+.holo-scan-ring {
+  animation: holoVeilSweep 6.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes holoBreathe {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+    filter: brightness(1);
+  }
+  50% {
+    transform: translateY(-3.5px) scale(1.012);
+    filter: brightness(1.05);
+  }
+}
+
+.hologram-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 0 12px var(--holo-glow));
+}
+
+.hologram-veil {
+  animation: holoVeilSweep 6.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes holoVeilSweep {
+  0%,
+  100% {
+    transform: translateY(-28px);
+    opacity: 0;
+  }
+  14% {
+    opacity: 0.95;
+  }
+  50% {
+    transform: translateY(250px);
+    opacity: 0.85;
+  }
+  86% {
+    opacity: 0.9;
+  }
+}
+
+.holo-core-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: holoCorePulse 3.4s ease-out infinite;
+}
+
+@keyframes holoCorePulse {
+  0% {
+    transform: scale(0.72);
+    opacity: 0.72;
+  }
+  70% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+.hologram-floor-svg {
+  width: 148px;
+  height: 28px;
+  margin-top: -14px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.hologram-meta-pill {
+  margin-top: 6px;
+  padding: 4px 11px;
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-2);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.holo-meta-fat {
+  color: var(--accent-fat-zone);
+  font-weight: 700;
+  text-shadow: 0 0 8px var(--accent-fat-zone-glow);
+}
+
+.holo-angle-pill {
+  padding: 1px 6px;
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
+  border: 1px solid var(--hairline);
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--ink-1);
+  letter-spacing: 0.01em;
+}
+
+/* Future You Time-Travel Scrubber (Now · 4w · 8w · 12w) */
+.future-scrubber {
+  margin-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  height: 24px;
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+}
+
+.future-pill {
+  height: 18px;
+  padding: 0 8px;
+  border-radius: var(--r-pill);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--ink-2);
+  transition: background-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+}
+
+.future-pill.active {
+  background: var(--active-day-bg);
+  color: var(--active-day-ink);
+  box-shadow: 0 0 8px var(--accent-fat-soft);
+}
+
+/* Caffeine Indicator Pill */
+.caffeine-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 18px;
+  padding: 0 7px;
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
+  border: 1px solid var(--hairline);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--ink-2);
+  flex-shrink: 0;
+}
+
+.caffeine-pill.high {
+  background: var(--accent-amber-soft);
+  border-color: rgba(255, 194, 71, 0.38);
+  color: var(--accent-amber);
+}
+
+/* Daily Hydration (Water / Tea / Coffee) Liquid Glass Card */
+.hydration-card {
+  width: 100%;
+  padding: 9px 13px 10px;
+  border-radius: 19px;
+  background: var(--glass-card-bg);
+  backdrop-filter: blur(36px) saturate(190%);
+  -webkit-backdrop-filter: blur(36px) saturate(190%);
+  border: 1px solid var(--glass-card-border);
+  box-shadow: var(--glass-card-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.hydration-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.drink-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
+  border: 1px solid var(--hairline);
+}
+
+.drink-pill {
+  height: 26px;
+  padding: 0 9px;
+  border-radius: var(--r-pill);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: background-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+}
+
+.drink-pill.active {
+  background: var(--drink-soft, var(--accent-water-soft));
+  color: var(--drink-color, var(--accent-water));
+  box-shadow: 0 0 10px var(--drink-glow, var(--accent-water-glow));
+}
+
+.hydration-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.hydration-btn-minus {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--ink-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 130ms ease, color 140ms ease, background-color 140ms ease;
+}
+
+.hydration-btn-minus:hover:not(:disabled) {
+  color: var(--ink-1);
+  background: var(--surface-3);
+}
+
+.hydration-btn-minus:active:not(:disabled),
+.hydration-btn-plus:active:not(:disabled) {
+  transform: scale(0.93);
+}
+
+.hydration-btn-plus {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: var(--r-pill);
+  background: var(--drink-soft, var(--accent-water-soft));
+  border: 1px solid var(--drink-color, var(--accent-water));
+  color: var(--drink-color, var(--accent-water));
+  font-size: 11.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  box-shadow: 0 0 10px var(--drink-soft, var(--accent-water-soft));
+  transition: transform 130ms ease, filter 160ms ease;
+}
+
+.hydration-btn-plus:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.hydration-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.hydration-val-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.hydration-val {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink-1);
+  text-shadow: var(--text-shimmer);
+}
+
+.hydration-target {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink-2);
+  margin-left: 3px;
+}
+
+.hydration-breakdown {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hydration-pct {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--drink-color, var(--accent-water));
+}
+
+.hydration-bar {
+  width: 100%;
+  height: 5.5px;
+  border-radius: var(--r-pill);
+  background: var(--ring-track);
+  overflow: hidden;
+}
+
+.hydration-bar-fill {
+  position: relative;
+  height: 100%;
+  border-radius: var(--r-pill);
+  background: linear-gradient(90deg, var(--accent-fat) 0%, var(--accent-water) 55%, var(--accent-tea) 100%);
+  box-shadow: 0 0 12px var(--accent-water-glow);
+  overflow: hidden;
+  transition: width 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hydration-bar-fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.38) 50%, transparent 100%);
+  transform: translateX(-100%);
+  animation: waterShimmer 3.2s ease-in-out infinite;
+}
+
+@keyframes waterShimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  55%,
+  100% {
+    transform: translateX(130%);
+  }
+}
+
+/* Body Progress Pill CTA Below Hologram */
+.body-progress-cta {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 19px;
+  background: var(--glass-card-bg);
+  backdrop-filter: blur(36px) saturate(190%);
+  -webkit-backdrop-filter: blur(36px) saturate(190%);
+  border: 1px solid var(--glass-card-border);
+  box-shadow: var(--glass-card-shadow);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  transition: transform 140ms ease, border-color 160ms ease;
+}
+
+.body-progress-cta:hover {
+  border-color: var(--border-strong);
+}
+
+.body-progress-cta:active {
+  transform: scale(0.98);
+}
+
+.body-progress-cta-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.body-progress-cta-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--hairline);
+  color: var(--ink-1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.body-progress-cta-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.body-progress-cta-title {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink-1);
+}
+
+.body-progress-cta-sub {
+  font-size: 12px;
+  color: var(--ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.body-progress-cta-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+

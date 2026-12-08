@@ -1,0 +1,23 @@
+{
+  "name": "Track Your Bite",
+  "short_name": "TrackYourBite",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#eaf3ee",
+  "theme_color": "#378359",
+  "orientation": "portrait",
+  "shortcuts": [
+    {
+      "name": "Yeməyi AI ilə Skan Et",
+      "short_name": "AI Skan",
+      "description": "Kameranı açıb yeməyin kalorisini hesabla",
+      "url": "/?action=scan"
+    },
+    {
+      "name": "Manual Yemək Əlavə Et",
+      "short_name": "Manual",
+      "description": "Qramla qida daxil et",
+      "url": "/?action=manual"
+    }
+  ]
+}

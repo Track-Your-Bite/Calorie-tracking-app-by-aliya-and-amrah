@@ -1,0 +1,343 @@
+/* ==========================================================================
+   TRACK YOUR BITE — WAVE 6: RADIANT GLOWS, COFFEE LIGHT THEMES & DEXA HOLOGRAM
+   Deep Twilight Dark (Obsidian Unchanged) · Espresso/Cappuccino/Latte Light
+   ========================================================================== */
+
+/* ===== BASE DARK & LIGHT THEME TOKENS ===== */
+.app-root.theme-dark {
+  color-scheme: dark;
+  --bg: #0c1a32;
+  --bg-bottom: #091428;
+  --live-base: linear-gradient(180deg, #102240 0%, #13284a 42%, #0c1a32 78%, #091428 100%);
+  --orb-1: radial-gradient(circle, rgba(56, 114, 204, 0.5) 0%, rgba(32, 72, 140, 0.25) 50%, transparent 74%);
+  --orb-2: radial-gradient(circle, rgba(72, 100, 188, 0.44) 0%, rgba(28, 56, 114, 0.22) 52%, transparent 74%);
+  --orb-3: radial-gradient(circle, rgba(56, 148, 204, 0.3) 0%, rgba(20, 48, 92, 0.16) 54%, transparent 74%);
+  --vignette: radial-gradient(ellipse 96% 88% at 50% 42%, transparent 54%, rgba(5, 11, 24, 0.34) 100%);
+  --palette-dot-bg: linear-gradient(135deg, #3c78cf 0%, #0e1e3a 100%);
+
+  --surface: rgba(26, 46, 78, 0.48);
+  --surface-2: rgba(235, 244, 255, 0.085);
+  --surface-3: rgba(235, 244, 255, 0.14);
+  --glass-card-bg: linear-gradient(162deg, rgba(42, 70, 114, 0.44) 0%, rgba(18, 34, 62, 0.4) 100%);
+  --glass-card-hero: linear-gradient(155deg, rgba(52, 86, 138, 0.48) 0%, rgba(22, 40, 72, 0.44) 100%);
+  --glass-card-border: rgba(214, 232, 255, 0.16);
+  --glass-card-shadow:
+    inset 0 1px 0 rgba(230, 242, 255, 0.22),
+    inset 0 -1px 0 rgba(230, 242, 255, 0.05),
+    0 16px 36px rgba(4, 10, 22, 0.38);
+
+  --border: rgba(214, 232, 255, 0.14);
+  --border-strong: rgba(214, 232, 255, 0.25);
+  --hairline: rgba(214, 232, 255, 0.11);
+
+  --ink-1: #f4f8ff;
+  --ink-2: #aec2de;
+  --ink-3: #7d95b8;
+
+  --text-shimmer: 0 0 16px rgba(178, 220, 255, 0.48);
+  --text-shimmer-soft: 0 0 11px rgba(164, 208, 255, 0.32);
+
+  --active-day-bg: linear-gradient(180deg, rgba(96, 178, 255, 0.34) 0%, rgba(56, 124, 214, 0.24) 100%);
+  --active-day-border: rgba(154, 216, 255, 0.56);
+  --active-day-ink: #ffffff;
+  --active-day-glow: 0 0 16px rgba(82, 184, 255, 0.44), inset 0 1px 0 rgba(235, 248, 255, 0.52);
+  --active-day-num-glow: 0 0 10px rgba(136, 218, 255, 0.96), 0 0 22px rgba(78, 196, 255, 0.72);
+
+  --glass-dock-bg: linear-gradient(180deg, rgba(34, 58, 96, 0.72) 0%, rgba(16, 30, 54, 0.82) 100%);
+  --glass-dock-fab: linear-gradient(160deg, rgba(60, 96, 154, 0.78) 0%, rgba(24, 44, 78, 0.88) 100%);
+  --glass-dock-border: rgba(218, 234, 255, 0.22);
+  --glass-dock-shadow:
+    0 18px 40px rgba(4, 10, 22, 0.48),
+    inset 0 1px 0 rgba(234, 244, 255, 0.32),
+    inset 0 -1px 0 rgba(234, 244, 255, 0.06);
+  --nav-active-pill: linear-gradient(180deg, rgba(234, 244, 255, 0.24) 0%, rgba(234, 244, 255, 0.11) 100%);
+  --nav-active-shadow: inset 0 1px 0 rgba(240, 248, 255, 0.3), 0 4px 12px rgba(4, 10, 22, 0.22);
+
+  --popover-bg: linear-gradient(180deg, rgba(28, 48, 80, 0.92) 0%, rgba(15, 28, 50, 0.96) 100%);
+  --sheet-bg: linear-gradient(180deg, rgba(24, 42, 70, 0.94) 0%, rgba(13, 24, 44, 0.97) 100%);
+  --overlay-bg: rgba(6, 12, 26, 0.66);
+  --ring-track: rgba(230, 242, 255, 0.13);
+  --ring-hero: #e2efff;
+  --ring-hero-glow: drop-shadow(0 0 10px rgba(130, 198, 255, 0.56));
+
+  --holo-stroke: rgba(178, 222, 255, 0.8);
+  --holo-stroke-soft: rgba(178, 222, 255, 0.28);
+  --holo-glow: rgba(114, 192, 255, 0.42);
+  --holo-fill: rgba(114, 192, 255, 0.22);
+  --holo-core: #c8e6ff;
+  --holo-beam: rgba(124, 198, 255, 0.17);
+  --holo-floor: rgba(124, 198, 255, 0.34);
+  --holo-muscle: rgba(176, 228, 255, 0.72);
+  --holo-fat-core: #ffe87c;
+  --holo-fat-edge: #ffc72c;
+  --holo-scan-line: #6ee8ff;
+
+  --btn-primary-bg: #f4f8ff;
+  --btn-primary-ink: #0d1c34;
+  --seg-bg: rgba(230, 242, 255, 0.1);
+  --seg-thumb: rgba(230, 242, 255, 0.2);
+  --input-bg: rgba(230, 242, 255, 0.08);
+
+  --accent-protein: #ff6e82;
+  --accent-protein-soft: rgba(255, 110, 130, 0.2);
+  --accent-protein-glow: rgba(255, 110, 130, 0.88);
+  --accent-carbs: #47f5a0;
+  --accent-carbs-soft: rgba(71, 245, 160, 0.2);
+  --accent-carbs-glow: rgba(71, 245, 160, 0.82);
+  --accent-fat: #4ec4ff;
+  --accent-fat-soft: rgba(78, 196, 255, 0.2);
+  --accent-fat-glow: rgba(78, 196, 255, 0.88);
+  --accent-amber: #ffc247;
+  --accent-amber-soft: rgba(255, 194, 71, 0.2);
+  --accent-amber-glow: rgba(255, 194, 71, 0.9);
+  --accent-rose: #a4bfff;
+  --accent-rose-soft: rgba(164, 191, 255, 0.2);
+  --accent-balance: #a4bfff;
+  --accent-balance-soft: rgba(164, 191, 255, 0.2);
+  --accent-balance-glow: rgba(164, 191, 255, 0.84);
+  --accent-water: #38e4ff;
+  --accent-water-soft: rgba(56, 228, 255, 0.2);
+  --accent-water-glow: rgba(56, 228, 255, 0.88);
+  --accent-tea: #6ee7b7;
+  --accent-tea-soft: rgba(110, 231, 183, 0.2);
+  --accent-tea-glow: rgba(110, 231, 183, 0.8);
+  --accent-coffee: #e5a970;
+  --accent-coffee-soft: rgba(229, 169, 112, 0.2);
+  --accent-coffee-glow: rgba(229, 169, 112, 0.8);
+  --accent-fat-zone: #ffd84d;
+  --accent-fat-zone-glow: rgba(255, 216, 77, 0.78);
+  --accent-sky: #6ec8ff;
+}
+
+/* Dark Palette Variants (Obsidian UNCHANGED; Abyss 1 notch deeper) */
+.app-root.theme-dark.palette-obsidian {
+  --bg: #1a1e2e;
+  --bg-bottom: #151825;
+  --live-base: linear-gradient(180deg, #1f2438 0%, #252a40 44%, #1a1e2e 78%, #151825 100%);
+  --orb-1: radial-gradient(circle, rgba(124, 128, 214, 0.48) 0%, rgba(76, 80, 148, 0.24) 50%, transparent 74%);
+  --orb-2: radial-gradient(circle, rgba(102, 110, 182, 0.42) 0%, rgba(56, 62, 112, 0.2) 52%, transparent 74%);
+  --orb-3: radial-gradient(circle, rgba(148, 134, 224, 0.28) 0%, transparent 74%);
+  --palette-dot-bg: linear-gradient(135deg, #8b90d8 0%, #252a40 100%);
+  --glass-card-bg: linear-gradient(162deg, rgba(60, 66, 98, 0.46) 0%, rgba(30, 34, 52, 0.42) 100%);
+  --glass-dock-bg: linear-gradient(180deg, rgba(52, 58, 86, 0.72) 0%, rgba(28, 31, 48, 0.82) 100%);
+  --glass-dock-fab: linear-gradient(160deg, rgba(84, 92, 136, 0.76) 0%, rgba(38, 42, 66, 0.88) 100%);
+  --popover-bg: linear-gradient(180deg, rgba(46, 51, 76, 0.92) 0%, rgba(26, 29, 45, 0.96) 100%);
+  --sheet-bg: linear-gradient(180deg, rgba(42, 47, 70, 0.94) 0%, rgba(24, 27, 42, 0.97) 100%);
+  --holo-stroke: rgba(196, 206, 255, 0.78);
+  --holo-stroke-soft: rgba(196, 206, 255, 0.28);
+  --holo-glow: rgba(164, 174, 255, 0.36);
+  --holo-fill: rgba(164, 174, 255, 0.2);
+  --holo-core: #d8deff;
+  --holo-beam: rgba(168, 178, 255, 0.16);
+  --holo-floor: rgba(168, 178, 255, 0.3);
+  --holo-muscle: rgba(196, 206, 255, 0.68);
+  --holo-fat-core: #ffe87c;
+  --holo-fat-edge: #ffc72c;
+  --holo-scan-line: #a8b2ff;
+}
+
+.app-root.theme-dark.palette-abyss {
+  --bg: #0a202b;
+  --bg-bottom: #081720;
+  --live-base: linear-gradient(180deg, #0d2836 0%, #11303f 44%, #0b212c 78%, #081720 100%);
+  --orb-1: radial-gradient(circle, rgba(46, 152, 174, 0.44) 0%, rgba(24, 92, 114, 0.22) 50%, transparent 74%);
+  --orb-2: radial-gradient(circle, rgba(40, 118, 166, 0.4) 0%, rgba(20, 68, 100, 0.2) 52%, transparent 74%);
+  --orb-3: radial-gradient(circle, rgba(74, 184, 188, 0.25) 0%, transparent 74%);
+  --palette-dot-bg: linear-gradient(135deg, #3ba6ba 0%, #0f2e3c 100%);
+  --glass-card-bg: linear-gradient(162deg, rgba(28, 66, 82, 0.46) 0%, rgba(13, 35, 46, 0.42) 100%);
+  --glass-dock-bg: linear-gradient(180deg, rgba(24, 58, 74, 0.72) 0%, rgba(12, 31, 42, 0.82) 100%);
+  --glass-dock-fab: linear-gradient(160deg, rgba(40, 92, 114, 0.76) 0%, rgba(18, 44, 56, 0.88) 100%);
+  --popover-bg: linear-gradient(180deg, rgba(21, 52, 66, 0.92) 0%, rgba(12, 30, 40, 0.96) 100%);
+  --sheet-bg: linear-gradient(180deg, rgba(19, 48, 60, 0.94) 0%, rgba(10, 28, 37, 0.97) 100%);
+  --holo-stroke: rgba(154, 232, 240, 0.78);
+  --holo-stroke-soft: rgba(154, 232, 240, 0.28);
+  --holo-glow: rgba(102, 218, 228, 0.36);
+  --holo-fill: rgba(102, 218, 228, 0.2);
+  --holo-core: #c4f2f6;
+  --holo-beam: rgba(108, 220, 230, 0.16);
+  --holo-floor: rgba(108, 220, 230, 0.3);
+  --holo-muscle: rgba(154, 232, 240, 0.72);
+  --holo-fat-core: #ffe87c;
+  --holo-fat-edge: #ffc72c;
+  --holo-scan-line: #6ce4f0;
+}
+
+/* Coffee-Inspired Warm Light Modes (Default: Cappuccino) */
+.app-root.theme-light {
+  color-scheme: light;
+  --bg: #efe0ce;
+  --bg-bottom: #f4e8da;
+  --live-base: linear-gradient(180deg, #efe0ce 0%, #f3e6d7 48%, #f6ecdf 100%);
+  --orb-1: radial-gradient(circle, rgba(225, 194, 162, 0.84) 0%, rgba(225, 199, 173, 0.44) 50%, transparent 74%);
+  --orb-2: radial-gradient(circle, rgba(242, 222, 198, 0.84) 0%, rgba(239, 224, 206, 0.42) 52%, transparent 74%);
+  --orb-3: radial-gradient(circle, rgba(214, 178, 146, 0.56) 0%, rgba(230, 206, 182, 0.26) 54%, transparent 74%);
+  --vignette: radial-gradient(ellipse 96% 88% at 50% 45%, transparent 56%, rgba(176, 140, 106, 0.16) 100%);
+  --palette-dot-bg: linear-gradient(135deg, #d7b490 0%, #f6ecdf 100%);
+
+  --surface: rgba(255, 250, 244, 0.66);
+  --surface-2: rgba(108, 76, 48, 0.072);
+  --surface-3: rgba(108, 76, 48, 0.13);
+  --glass-card-bg: linear-gradient(162deg, rgba(255, 251, 246, 0.8) 0%, rgba(249, 238, 225, 0.62) 100%);
+  --glass-card-hero: linear-gradient(155deg, rgba(255, 252, 248, 0.88) 0%, rgba(247, 234, 218, 0.7) 100%);
+  --glass-card-border: rgba(255, 252, 248, 0.88);
+  --glass-card-shadow:
+    inset 0 1px 0 rgba(255, 254, 251, 0.96),
+    0 12px 30px rgba(114, 78, 46, 0.095),
+    0 2px 6px rgba(114, 78, 46, 0.048);
+
+  --border: rgba(108, 76, 48, 0.13);
+  --border-strong: rgba(108, 76, 48, 0.24);
+  --hairline: rgba(108, 76, 48, 0.11);
+
+  --ink-1: #2b1f18;
+  --ink-2: #6f5848;
+  --ink-3: #998170;
+
+  --text-shimmer: 0 1px 0 rgba(255, 252, 247, 0.8), 0 0 12px rgba(217, 130, 22, 0.14);
+  --text-shimmer-soft: 0 1px 0 rgba(255, 252, 247, 0.65);
+
+  --active-day-bg: linear-gradient(180deg, rgba(58, 39, 26, 0.92) 0%, rgba(42, 28, 19, 0.96) 100%);
+  --active-day-border: rgba(235, 184, 114, 0.6);
+  --active-day-ink: #fff8ee;
+  --active-day-glow: 0 0 14px rgba(217, 130, 22, 0.44), 0 4px 12px rgba(48, 32, 20, 0.2);
+  --active-day-num-glow: 0 0 10px rgba(255, 212, 130, 0.95), 0 0 18px rgba(235, 168, 76, 0.68);
+
+  --glass-dock-bg: linear-gradient(180deg, rgba(255, 251, 246, 0.88) 0%, rgba(246, 235, 221, 0.82) 100%);
+  --glass-dock-fab: linear-gradient(160deg, rgba(255, 252, 247, 0.95) 0%, rgba(243, 228, 210, 0.88) 100%);
+  --glass-dock-border: rgba(255, 252, 248, 0.94);
+  --glass-dock-shadow:
+    0 14px 34px rgba(104, 70, 42, 0.15),
+    0 2px 8px rgba(104, 70, 42, 0.08),
+    inset 0 1px 0 rgba(255, 254, 252, 0.98);
+  --nav-active-pill: linear-gradient(180deg, rgba(114, 78, 46, 0.13) 0%, rgba(114, 78, 46, 0.07) 100%);
+  --nav-active-shadow: inset 0 1px 0 rgba(255, 253, 250, 0.88);
+
+  --popover-bg: linear-gradient(180deg, rgba(255, 252, 248, 0.96) 0%, rgba(247, 236, 223, 0.98) 100%);
+  --sheet-bg: linear-gradient(180deg, rgba(255, 252, 248, 0.97) 0%, rgba(248, 238, 226, 0.98) 100%);
+  --overlay-bg: rgba(46, 32, 22, 0.36);
+  --ring-track: rgba(108, 76, 48, 0.12);
+  --ring-hero: #38271d;
+  --ring-hero-glow: none;
+
+  --holo-stroke: rgba(138, 96, 62, 0.72);
+  --holo-stroke-soft: rgba(138, 96, 62, 0.24);
+  --holo-glow: rgba(182, 132, 86, 0.3);
+  --holo-fill: rgba(182, 132, 86, 0.18);
+  --holo-core: #9e6b3f;
+  --holo-beam: rgba(182, 132, 86, 0.15);
+  --holo-floor: rgba(168, 122, 80, 0.28);
+  --holo-muscle: rgba(106, 68, 38, 0.68);
+  --holo-fat-core: #eb9d14;
+  --holo-fat-edge: #cf7a08;
+  --holo-scan-line: #9a602e;
+
+  --btn-primary-bg: #2b1f18;
+  --btn-primary-ink: #fcf5ec;
+  --seg-bg: rgba(108, 76, 48, 0.09);
+  --seg-thumb: #fffcf8;
+  --input-bg: rgba(108, 76, 48, 0.06);
+
+  --accent-protein: #e04358;
+  --accent-protein-soft: rgba(224, 67, 88, 0.14);
+  --accent-protein-glow: rgba(224, 67, 88, 0.52);
+  --accent-carbs: #1aa366;
+  --accent-carbs-soft: rgba(26, 163, 102, 0.14);
+  --accent-carbs-glow: rgba(26, 163, 102, 0.48);
+  --accent-fat: #1e82db;
+  --accent-fat-soft: rgba(30, 130, 219, 0.14);
+  --accent-fat-glow: rgba(30, 130, 219, 0.52);
+  --accent-amber: #df820e;
+  --accent-amber-soft: rgba(223, 130, 14, 0.16);
+  --accent-amber-glow: rgba(223, 130, 14, 0.56);
+  --accent-rose: #586fd1;
+  --accent-rose-soft: rgba(88, 111, 209, 0.15);
+  --accent-balance: #586fd1;
+  --accent-balance-soft: rgba(88, 111, 209, 0.15);
+  --accent-balance-glow: rgba(88, 111, 209, 0.5);
+  --accent-water: #0d99cc;
+  --accent-water-soft: rgba(13, 153, 204, 0.15);
+  --accent-water-glow: rgba(13, 153, 204, 0.52);
+  --accent-tea: #239668;
+  --accent-tea-soft: rgba(35, 150, 104, 0.15);
+  --accent-tea-glow: rgba(35, 150, 104, 0.48);
+  --accent-coffee: #a8642c;
+  --accent-coffee-soft: rgba(168, 100, 44, 0.15);
+  --accent-coffee-glow: rgba(168, 100, 44, 0.48);
+  --accent-fat-zone: #b88214;
+  --accent-fat-zone-glow: rgba(214, 154, 24, 0.52);
+  --accent-sky: #1e82db;
+}
+
+/* Light Coffee Variants: Espresso (Rich Toasted Crema) & Latte (Bright Airy Oat Milk) */
+.app-root.theme-light.palette-espresso {
+  --bg: #d5b898;
+  --bg-bottom: #dec6ab;
+  --live-base: linear-gradient(180deg, #cea984 0%, #d5b898 48%, #e3cbb0 100%);
+  --orb-1: radial-gradient(circle, rgba(186, 146, 108, 0.88) 0%, rgba(195, 160, 126, 0.46) 50%, transparent 74%);
+  --orb-2: radial-gradient(circle, rgba(214, 182, 148, 0.84) 0%, rgba(213, 184, 152, 0.44) 52%, transparent 74%);
+  --orb-3: radial-gradient(circle, rgba(172, 130, 92, 0.62) 0%, rgba(198, 164, 130, 0.28) 54%, transparent 74%);
+  --vignette: radial-gradient(ellipse 96% 88% at 50% 45%, transparent 50%, rgba(132, 92, 56, 0.22) 100%);
+  --palette-dot-bg: linear-gradient(135deg, #a6784e 0%, #e3cbb0 100%);
+  --surface: rgba(244, 229, 210, 0.68);
+  --glass-card-bg: linear-gradient(162deg, rgba(245, 232, 214, 0.74) 0%, rgba(229, 208, 184, 0.58) 100%);
+  --glass-card-hero: linear-gradient(155deg, rgba(248, 237, 222, 0.82) 0%, rgba(232, 212, 188, 0.66) 100%);
+  --glass-card-border: rgba(248, 236, 220, 0.72);
+  --glass-dock-bg: linear-gradient(180deg, rgba(244, 228, 208, 0.86) 0%, rgba(228, 206, 180, 0.82) 100%);
+  --glass-dock-fab: linear-gradient(160deg, rgba(247, 234, 216, 0.94) 0%, rgba(228, 204, 176, 0.88) 100%);
+  --ink-1: #1e130d;
+  --ink-2: #543b2c;
+  --ink-3: #7d614e;
+  --border: rgba(88, 56, 34, 0.16);
+  --border-strong: rgba(88, 56, 34, 0.28);
+  --hairline: rgba(88, 56, 34, 0.13);
+  --btn-primary-bg: #1e130d;
+  --holo-stroke: rgba(112, 70, 38, 0.8);
+  --holo-core: #7d4a22;
+}
+
+.app-root.theme-light.palette-latte {
+  --bg: #faf6f0;
+  --bg-bottom: #ffffff;
+  --live-base: linear-gradient(180deg, #f8f3ec 0%, #faf6f0 48%, #ffffff 100%);
+  --orb-1: radial-gradient(circle, rgba(242, 234, 224, 0.88) 0%, rgba(245, 238, 230, 0.44) 50%, transparent 74%);
+  --orb-2: radial-gradient(circle, rgba(255, 250, 242, 0.92) 0%, rgba(250, 246, 240, 0.45) 52%, transparent 74%);
+  --orb-3: radial-gradient(circle, rgba(238, 228, 214, 0.56) 0%, rgba(246, 240, 232, 0.24) 54%, transparent 74%);
+  --vignette: radial-gradient(ellipse 96% 88% at 50% 45%, transparent 62%, rgba(218, 204, 188, 0.1) 100%);
+  --palette-dot-bg: linear-gradient(135deg, #eee4d6 0%, #ffffff 100%);
+  --surface: rgba(255, 255, 255, 0.78);
+  --glass-card-bg: linear-gradient(162deg, rgba(255, 255, 255, 0.88) 0%, rgba(252, 248, 243, 0.74) 100%);
+  --glass-card-hero: linear-gradient(155deg, rgba(255, 255, 255, 0.94) 0%, rgba(252, 248, 242, 0.82) 100%);
+  --glass-card-border: rgba(255, 255, 255, 0.96);
+  --glass-dock-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(251, 247, 242, 0.86) 100%);
+  --glass-dock-fab: linear-gradient(160deg, rgba(255, 255, 255, 0.98) 0%, rgba(250, 244, 236, 0.92) 100%);
+  --ink-1: #332922;
+  --ink-2: #76675c;
+  --ink-3: #a29386;
+  --border: rgba(114, 94, 76, 0.1);
+  --border-strong: rgba(114, 94, 76, 0.2);
+  --hairline: rgba(114, 94, 76, 0.085);
+  --btn-primary-bg: #332922;
+  --holo-stroke: rgba(146, 118, 92, 0.66);
+  --holo-core: #9e7b59;
+}
+
+.app-root {
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+  --font-serif: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  --r-xs: 8px;
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-lg: 22px;
+  --r-xl: 28px;
+  --r-pill: 999px;
+
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  background: var(--live-base);
+  color: var(--ink-1);
+  transition: color 220ms ease;
+}
+
